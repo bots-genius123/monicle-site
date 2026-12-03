@@ -1,17 +1,34 @@
-# Oude Elementor-URL's (tot nov 2026) -> nieuwe pagina's. Dienst-, werkwijze- en over-ons-pagina's
-# volgen nog; zodra die er zijn, de doelen hieronder bijwerken.
-RedirectMatch 301 ^/(en/)?contact-2/?$ /contact/
-RedirectMatch 301 ^/(en/)?way-of-working/?$ /werkwijze/
-RedirectMatch 301 ^/(en/)?seo-audit/?$ /gratis-groeianalyse/
-# oude GEO-pagina: naar /diensten/geo-ai-vindbaarheid/ zodra die live staat
-RedirectMatch 301 ^/(en/)?(about-us-2|seo-service-detail-page|client-portfolio|why-seo)(/.*)?$ /
-RedirectMatch 301 ^/(en/)?blog(/.*)?$ /
-RedirectMatch 301 ^/en(/.*)?$ /
+# Eén host: www -> https://monicle.ai (http -> https regelt Hostinger zelf; geen HTTPS-check hier, voorkomt een lus achter een proxy)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://monicle.ai/$1 [R=301,L]
+# /index.html -> / (alleen bij een echte aanvraag, niet bij de interne DirectoryIndex)
+RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?]
+RewriteRule ^ https://monicle.ai/%1 [R=301,L]
 
+# Oude Elementor-URL's (tot nov 2026) met een echte opvolger -> 301
+RedirectMatch 301 ^/(en/)?contact-2/?$ https://monicle.ai/contact/
+RedirectMatch 301 ^/contact-us/?$ https://monicle.ai/contact/
+RedirectMatch 301 ^/(en/)?way-of-working/?$ https://monicle.ai/werkwijze/
+RedirectMatch 301 ^/(en/)?seo-audit/?$ https://monicle.ai/gratis-groeianalyse/
+RedirectMatch 301 ^/gratis-audit/?$ https://monicle.ai/gratis-groeianalyse/
+# oude GEO-pagina: naar /diensten/geo-ai-vindbaarheid/ zodra die live staat
+RedirectMatch 301 ^/(en/)?(about-us-2|about-us|over-ons|seo-service-detail-page|client-portfolio|klant-portfolio|why-seo|ai-marketing)(/.*)?$ https://monicle.ai/
+RedirectMatch 301 ^/(en/)?blog(/.*)?$ https://monicle.ai/
+RedirectMatch 301 ^/(sitemap_index|wp-sitemap|page-sitemap|post-sitemap)\.xml$ https://monicle.ai/sitemap.xml
+RedirectMatch 301 ^/index\.php$ https://monicle.ai/
+RedirectMatch 301 ^/en(/.*)?$ https://monicle.ai/
+
+# Demo-inhoud van het oude WordPress-thema (Borgholm) en WordPress zelf: bestaat niet meer -> 410 Gone
+RedirectMatch 410 ^/(author|category|tag|type|team-category|testimonials-category|clients-category|portfolio-item|feed|wp-admin|wp-content|wp-includes|wp-json)(/.*)?$
+RedirectMatch 410 ^/wp-login\.php$
+RedirectMatch 410 ^/(action-speak-louder-than-words|alternating|amazing-website-design-stories|app-showcase|be-awesome-today|bicycle-company|blog-2|bottom-info|caracter-design-for-youtube-kids|cart|cart-2|checkout|checkout-2|coming-soon|creative-agency|css-design-awards-for-website-of-the-day|developing-business-managment-skills|faq|five-columns-wide|four-columns|four-columns-wide|gallery|gallery-joined|grand-design-for-smaller-businesses|hello-world|horizontal-drag|horizontal-showcase|identity-design-for-a-new-crusader|identity-design-for-marketing-brands|inspiring-stories-of-web-designers|interactive-links|landing|lorem-ipsum-dolor-sit-amet-consectetur(-\d+)?|main-home|make-each-day-your-masterpiece|marketing-agency|masonry|masonry-joined|my-account|my-account-2|our-clients|our-office|our-services|our-team|pinterest|portfolio-metro|portfolio-pinterest|pricing-plans|saas-home|seo-agency|set-goals-reach-repeat|shop|shop-2|six-columns-wide|standard|stay-positive|story-of-a-self-taught-designer|the-best-fonts-for-modern-design(-\d+)?|three-columns|tilt-hover|tips-for-maintaining-a-positive-attitude|tooltip-info|top-info-overlay|two-columns|user-interface-graphic-design|vertical-showcase|wordpress-website-design-of-day|work-hard-and-be-nice-to-people)/?$
+
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
 Options -Indexes
 
 # Cache: HTML altijd opnieuw controleren (ETag, dus goedkoop), zodat een nieuwe versie direct zichtbaar is.
-# Zonder deze regel gokte de browser zelf en hield hij de oude site tot ~2 weken vast.
 # css/js/beelden: Hostinger cachet die 7 dagen; css/js krijgen daarom een ?v=<hash> in de HTML.
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|xml|txt)$">
