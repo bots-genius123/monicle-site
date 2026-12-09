@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=b754c6f6">
-<link rel="stylesheet" href="/assets/css/site.css?v=d83a33dc">
+<link rel="stylesheet" href="/assets/css/site.css?v=ef3247ee">
 <script>document.documentElement.classList.add('js')</script>
 <style>.variant-menu{display:none}
 @media (max-width:900px){.variant-boog{display:none}.variant-menu{display:block}}
@@ -30,7 +30,18 @@
 .veeg-hint{display:none}
 @media (max-width:700px){.veeg{display:flex!important;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -24px;padding:4px 24px 6px;scroll-padding-left:24px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.veeg::-webkit-scrollbar{display:none}.veeg>*{flex:0 0 80%;scroll-snap-align:start;box-sizing:border-box}.veeg-hint{display:flex}}
 .veeg-pijl{display:none}
-@media (max-width:700px){.veeg-pijl{display:flex}}</style>
+@media (max-width:700px){.veeg-pijl{display:flex}}
+@keyframes an-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes an-links{from{opacity:0;transform:translateX(-10px)}}
+@keyframes an-fade{from{opacity:0}}
+@keyframes an-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes an-groei{from{transform:scaleX(0)}}
+@keyframes an-teken{from{stroke-dashoffset:1}}
+@keyframes an-schuif{from{left:0}}
+
+@keyframes an-hl-lav{from{background-color:#FFFFFF}}
+@keyframes an-hl-geel{from{background-color:rgba(255,248,223,0)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://monicle.ai/#organization", "name": "Monicle", "url": "https://monicle.ai/", "logo": "https://monicle.ai/assets/img/monicle-logo.png", "email": "contact@monicle.ai", "description": "Monicle helpt B2B-bedrijven en dienstverleners aan meer leads en omzet uit Google en AI.", "address": {"@type": "PostalAddress", "addressLocality": "Huizen", "addressCountry": "NL"}, "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "96909137"}, "areaServed": "NL", "knowsLanguage": "nl", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contact@monicle.ai", "url": "https://monicle.ai/contact/", "availableLanguage": ["nl", "en"], "areaServed": "NL"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://monicle.ai/#website", "name": "Monicle", "url": "https://monicle.ai/", "inLanguage": "nl-NL", "publisher": {"@id": "https://monicle.ai/#organization"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wat is GEO (AI-SEO) precies?", "acceptedAnswer": {"@type": "Answer", "text": "GEO, ook wel AI-SEO, AEO of AI-search genoemd, zorgt dat je merk genoemd en geciteerd wordt in AI-antwoorden: ChatGPT, Gemini, Claude en Google AI Overviews. Klassieke SEO mikt op een positie in de zoekresultaten. GEO mikt op een vermelding in het antwoord zelf. Andere meting, andere contentstructuur."}}, {"@type": "Question", "name": "Is GEO niet gewoon SEO met een nieuw label?", "acceptedAnswer": {"@type": "Answer", "text": "Nee, maar er is overlap. Een sterke technische basis en goede content helpen allebei. Het verschil zit in wat je meet (citaties in plaats van posities) en hoe je content structureert (antwoorden die een AI kan overnemen). Daarom behandelen we het als één geheel: SEO is het fundament, GEO bouwt erop voort."}}, {"@type": "Question", "name": "Kunnen we dit niet zelf met ChatGPT of een AI-tool?", "acceptedAnswer": {"@type": "Answer", "text": "Voor losse teksten: prima. Maar een tool produceert, hij beslist niet: wat prioriteit heeft, wat het voor je autoriteit doet, wat je beter niet publiceert. En hij kent jullie kennis en klanten niet. Wij bouwen een systeem op jullie eigen data, met een specialist die prioriteert. Dat verschil zie je terug in wat AI's citeren."}}, {"@type": "Question", "name": "Hoe snel zie ik resultaat?", "acceptedAnswer": {"@type": "Answer", "text": "Eerste beweging zie je vaak snel. Duurzame groei bouwt zich op over maanden. Hoe snel hangt af van je uitgangspositie en concurrentie. We zeggen vooraf eerlijk wat realistisch is, al in het eerste gesprek."}}, {"@type": "Question", "name": "Zit ik ergens aan vast?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Monicle is maandelijks opzegbaar, en elk plan is zo geschreven dat je team er ook zonder ons mee verder kan."}}, {"@type": "Question", "name": "Wat kost het?", "acceptedAnswer": {"@type": "Answer", "text": "De groeianalyse is gratis. Trajecten starten vanaf € 800 per maand. De daadwerkelijke fee hangt af van de wensen, de kansen en de omzet of leads van je organisatie. Dat maken we concreet in het eerste gesprek, zonder verplichting."}}]}</script>
@@ -231,7 +242,7 @@
             <span style="margin-left:auto;width:26px;height:26px;border-radius:999px;background:#EA4335"></span>
           </div>
           <div style="display:flex;align-items:center;gap:10px;border:1px solid #CFC7DE;border-radius:999px;padding:10px 16px">
-            <span style="font-size:14px;color:#4A4458">beste [dienst] aanbieder</span>
+            <span class="an-typ" data-typ="1.1,0.3" style="font-size:14px;color:#4A4458">beste [dienst] aanbieder</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-left:auto"><circle cx="11" cy="11" r="6" stroke="#EA4335" stroke-width="2"></circle><path d="M15.5 15.5L20 20" stroke="#EA4335" stroke-width="2" stroke-linecap="round"></path></svg>
           </div>
           <div style="display:flex;gap:18px;font-size:13px;border-bottom:1px solid #EFEAF6;padding-bottom:8px">
@@ -239,7 +250,7 @@
             <span style="color:#6E6880">Afbeeldingen</span>
             <span style="color:#6E6880">Shopping</span>
           </div>
-          <div style="display:flex;gap:12px;align-items:flex-start">
+          <div class="an" style="display:flex;gap:12px;align-items:flex-start;--an:an-in .5s ease-out 1.4s backwards">
             <span style="font-weight:600;font-size:15px;color:#C68AF5">1.</span>
             <div style="flex:1;display:flex;flex-direction:column;gap:6px">
               <div style="height:13px;width:62%;background:#C68AF5;border-radius:999px"></div>
@@ -247,22 +258,22 @@
             </div>
             <span style="border:1px solid #C68AF5;color:#56008F;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:600;white-space:nowrap">Gesponsord</span>
           </div>
-          <div style="display:flex;gap:12px;align-items:flex-start">
+          <div class="an" style="display:flex;gap:12px;align-items:flex-start;--an:an-in .5s ease-out 1.55s backwards">
             <span style="font-weight:600;font-size:15px;color:#FBBC05">2.</span>
             <div style="flex:1;display:flex;flex-direction:column;gap:6px">
               <div style="height:13px;width:56%;background:#FBBC05;border-radius:999px"></div>
               <div style="height:8px;width:84%;background:#EFEAF6;border-radius:999px"></div>
             </div>
           </div>
-          <div style="display:flex;gap:12px;align-items:flex-start">
+          <div class="an" style="display:flex;gap:12px;align-items:flex-start;--an:an-in .5s ease-out 1.7s backwards">
             <span style="font-weight:600;font-size:15px;color:#34A853">3.</span>
             <div style="flex:1;display:flex;flex-direction:column;gap:6px">
               <div style="height:13px;width:50%;background:#34A853;border-radius:999px"></div>
               <div style="height:8px;width:78%;background:#EFEAF6;border-radius:999px"></div>
             </div>
-            <span style="border:1px solid #CFC7DE;color:#4A4458;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:600;white-space:nowrap">jouw merk</span>
+            <span class="an" style="border:1px solid #CFC7DE;color:#4A4458;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:600;white-space:nowrap;--an:an-pop .45s cubic-bezier(.3,1.4,.6,1) 2.0s backwards">jouw merk</span>
           </div>
-          <p style="margin:auto 0 0;font-size:13px;color:#6E6880">Positie bepaalt wie de klik krijgt.</p>
+          <p class="an" style="margin:auto 0 0;font-size:13px;color:#6E6880;--an:an-fade 0.5s ease-out 2.2s backwards">Positie bepaalt wie de klik krijgt.</p>
         </div>
       </div>
       <div role="img" aria-label="Illustratie: een AI-chat (ChatGPT, Gemini, Claude) die op de vraag om een aanbeveling jouw merk als bron noemt. Genoemd worden bepaalt wie de klant krijgt." style="background:#FFFFFF;border:1px solid #E9E4F2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
@@ -277,32 +288,32 @@
             <span style="margin:0 auto;font-size:14px;font-weight:600">[jouw onderwerp]</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 1 3 11.2V17H9v-2.8A6 6 0 0 1 12 3z" fill="#FFD966"></path><path d="M10 19h4M11 21h2" stroke="#8A8498" stroke-width="1.6" stroke-linecap="round"></path></svg>
           </div>
-          <div style="display:flex;justify-content:flex-end;align-items:flex-start;gap:10px">
+          <div class="an" style="display:flex;justify-content:flex-end;align-items:flex-start;gap:10px;--an:an-in .5s ease-out 2.4s backwards">
             <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
               <div style="height:9px;width:220px;background:#EFEAF6;border-radius:999px"></div>
               <div style="height:9px;width:150px;background:#EFEAF6;border-radius:999px"></div>
             </div>
             <span style="width:26px;height:26px;border-radius:999px;background:#FFD966;flex-shrink:0"></span>
           </div>
-          <div style="background:#F6F4FA;border-radius:14px;padding:18px;display:flex;gap:16px">
+          <div class="an" style="background:#F6F4FA;border-radius:14px;padding:18px;display:flex;gap:16px;--an:an-fade 0.5s ease-out 2.7s backwards">
             <span style="width:30px;height:30px;border-radius:999px;background:#9900FF;flex-shrink:0"></span>
             <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-              <div style="height:12px;width:72%;background:#E1C3FF;border-radius:999px"></div>
-              <div style="height:8px;width:92%;background:#E9E4F2;border-radius:999px"></div>
-              <div style="height:8px;width:80%;background:#E9E4F2;border-radius:999px"></div>
-              <span style="align-self:flex-start;background:#9900FF;color:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px;margin-top:4px">Bron: jouw merk</span>
+              <div class="an" style="height:12px;width:72%;background:#E1C3FF;border-radius:999px;transform-origin:left center;--an:an-groei 0.6s ease-out 2.9s backwards"></div>
+              <div class="an" style="height:8px;width:92%;background:#E9E4F2;border-radius:999px;transform-origin:left center;--an:an-groei 0.6s ease-out 3.0s backwards"></div>
+              <div class="an" style="height:8px;width:80%;background:#E9E4F2;border-radius:999px;transform-origin:left center;--an:an-groei 0.6s ease-out 3.1s backwards"></div>
+              <span class="an" style="align-self:flex-start;background:#9900FF;color:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px;margin-top:4px;--an:an-pop .45s cubic-bezier(.3,1.4,.6,1) 3.5s backwards">Bron: jouw merk</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
-              <span style="background:#1A1033;color:#FFFFFF;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;text-align:center">ChatGPT</span>
-              <span style="background:#1A1033;color:#FFFFFF;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;text-align:center">Gemini</span>
-              <span style="background:#1A1033;color:#FFFFFF;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;text-align:center">Claude</span>
+              <span class="an" style="background:#1A1033;color:#FFFFFF;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;text-align:center;--an:an-pop .45s cubic-bezier(.3,1.4,.6,1) 3.0s backwards">ChatGPT</span>
+              <span class="an" style="background:#1A1033;color:#FFFFFF;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;text-align:center;--an:an-pop .45s cubic-bezier(.3,1.4,.6,1) 3.15s backwards">Gemini</span>
+              <span class="an" style="background:#1A1033;color:#FFFFFF;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;text-align:center;--an:an-pop .45s cubic-bezier(.3,1.4,.6,1) 3.3s backwards">Claude</span>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;border:1px solid #E9E4F2;border-radius:12px;padding:12px 16px">
             <span style="font-size:14px;color:#6E6880">Kan je een aanbeveling geven?</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-left:auto"><path d="M4 12h14M13 6l6 6-6 6" stroke="#9900FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </div>
-          <p style="margin:auto 0 0;font-size:13px;color:#56008F;font-weight:600">Genoemd worden bepaalt wie de klant krijgt.</p>
+          <p class="an" style="margin:auto 0 0;font-size:13px;color:#56008F;font-weight:600;--an:an-fade 0.5s ease-out 3.7s backwards">Genoemd worden bepaalt wie de klant krijgt.</p>
         </div>
       </div>
     </div>
@@ -634,6 +645,6 @@
   </footer>
 
 </div>
-<script src="/assets/js/site.js?v=da2be69e" defer></script>
+<script src="/assets/js/site.js?v=08d528b5" defer></script>
 </body>
 </html>

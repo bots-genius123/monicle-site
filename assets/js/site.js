@@ -50,13 +50,50 @@ document.querySelectorAll('.kw-tab').forEach(function(t){
   });
 });
 
+// Ontwerp-animaties (.an): per blok (sectie) samen starten zodra het blok in beeld is, één keer.
+// Typen (.an-typ) per letter; letters staan al op hun plek (opacity), dus geen verspringing.
+(function(){
+  var els=[].slice.call(document.querySelectorAll('main .an, main .an-typ'));
+  if(!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups=new Map();
+  els.forEach(function(el){ var s=el.closest('section')||el.parentElement; if(!groups.has(s)) groups.set(s,[]); groups.get(s).push(el); });
+  groups.forEach(function(list){
+    var root=list[0].parentElement;
+    while(!list.every(function(e){ return root.contains(e); })) root=root.parentElement;
+    var typers=list.filter(function(e){ return e.classList.contains('an-typ'); }).map(function(el){
+      var letters=[];
+      [].slice.call(el.childNodes).forEach(function walk(n){
+        if(n.nodeType===3){
+          var f=document.createDocumentFragment();
+          n.textContent.split('').forEach(function(c){ var sp=document.createElement('span'); sp.textContent=c; sp.style.opacity='0'; f.appendChild(sp); letters.push(sp); });
+          n.parentNode.replaceChild(f,n);
+        } else if(n.nodeType===1){ [].slice.call(n.childNodes).forEach(walk); }
+      });
+      var d=(el.getAttribute('data-typ')||'1,0').split(',').map(parseFloat);
+      return {letters:letters, dur:d[0]*1000, delay:d[1]*1000};
+    });
+    root.classList.add('an-wacht');
+    var io=new IntersectionObserver(function(es){
+      var e=es[0];
+      if(!e.isIntersecting || (e.intersectionRatio<0.35 && e.intersectionRect.height<innerHeight*0.4)) return;
+      io.disconnect();
+      root.classList.remove('an-wacht'); root.classList.add('an-go');
+      typers.forEach(function(t){
+        var n=t.letters.length; if(!n) return;
+        t.letters.forEach(function(sp,i){ setTimeout(function(){ sp.style.opacity=''; }, t.delay+t.dur*i/n); });
+      });
+    },{threshold:[0,0.1,0.2,0.35,0.5]});
+    io.observe(root);
+  });
+})();
+
 // CSS-animaties uit de ontwerpen (eenmalig): pas starten als ze in beeld komen. Doorlopende (logo-rij, tabs) niet.
 (function(){
   if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var groups=new Map();
   document.querySelectorAll('main *').forEach(function(el){
     var cs=getComputedStyle(el);
-    if(cs.animationName==='none' || cs.animationIterationCount.indexOf('infinite')>=0) return;
+    if(el.classList.contains('an') || cs.animationName==='none' || cs.animationIterationCount.indexOf('infinite')>=0) return;
     el.style.animationPlayState='paused';
     var box=el.parentElement; if(!groups.has(box)) groups.set(box,[]); groups.get(box).push(el);
   });
