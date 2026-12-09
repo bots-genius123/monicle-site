@@ -12,8 +12,9 @@ RedirectMatch 301 ^/contact-us/?$ https://monicle.ai/contact/
 RedirectMatch 301 ^/(en/)?way-of-working/?$ https://monicle.ai/werkwijze/
 RedirectMatch 301 ^/(en/)?seo-audit/?$ https://monicle.ai/gratis-groeianalyse/
 RedirectMatch 301 ^/gratis-audit/?$ https://monicle.ai/gratis-groeianalyse/
-# oude GEO-pagina: naar /diensten/geo-ai-vindbaarheid/ zodra die live staat
-RedirectMatch 301 ^/(en/)?(about-us-2|about-us|over-ons|seo-service-detail-page|client-portfolio|klant-portfolio|why-seo|ai-marketing)(/.*)?$ https://monicle.ai/
+# oude GEO-pagina -> nieuwe GEO-dienstpagina
+RedirectMatch 301 ^/(en/)?seo-service-detail-page(/.*)?$ https://monicle.ai/diensten/geo-ai-vindbaarheid/
+RedirectMatch 301 ^/(en/)?(about-us-2|about-us|over-ons|client-portfolio|klant-portfolio|why-seo|ai-marketing)(/.*)?$ https://monicle.ai/
 RedirectMatch 301 ^/(en/)?blog(/.*)?$ https://monicle.ai/
 RedirectMatch 301 ^/(sitemap_index|wp-sitemap|page-sitemap|post-sitemap)\.xml$ https://monicle.ai/sitemap.xml
 RedirectMatch 301 ^/index\.php$ https://monicle.ai/

@@ -18,9 +18,15 @@
 <link rel="apple-touch-icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=b754c6f6">
-<link rel="stylesheet" href="/assets/css/site.css?v=e605f6d1">
+<link rel="stylesheet" href="/assets/css/site.css?v=d83a33dc">
 <script>document.documentElement.classList.add('js')</script>
-<style>@media (max-width:700px){.deco-dot{display:none}}</style>
+<style>@media (max-width:700px){.deco-dot{display:none}}
+.ga-dot{animation:ga-schuif 1.2s cubic-bezier(.2,.7,.2,1) both}
+.ga-gap{animation:ga-fade .5s .9s both}
+@keyframes ga-schuif{from{left:0}}
+@keyframes ga-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ga-dot,.ga-gap{animation:none}}
+@media (max-width:700px){.ga-staat{grid-template-columns:1fr 40px 96px!important;column-gap:12px!important}.ga-leeg{display:none}.ga-label{grid-column:1/-1;margin-bottom:-8px}.ga-rij{grid-template-columns:1fr!important;row-gap:12px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://monicle.ai/#organization", "name": "Monicle", "url": "https://monicle.ai/", "logo": "https://monicle.ai/assets/img/monicle-logo.png", "email": "contact@monicle.ai", "description": "Monicle helpt B2B-bedrijven en dienstverleners aan meer leads en omzet uit Google en AI.", "address": {"@type": "PostalAddress", "addressLocality": "Huizen", "addressCountry": "NL"}, "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "96909137"}, "areaServed": "NL", "knowsLanguage": "nl", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contact@monicle.ai", "url": "https://monicle.ai/contact/", "availableLanguage": ["nl", "en"], "areaServed": "NL"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is de groeianalyse echt gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Je betaalt niets en zit nergens aan vast. En als we denken dat je ons niet nodig hebt, zeggen we dat ook."}}, {"@type": "Question", "name": "Wat heb je van mij nodig?", "acceptedAnswer": {"@type": "Answer", "text": "Je website en een kort gesprek over je doelen en je markt. Toegang tot je analytics is niet nodig: we kijken van buitenaf."}}, {"@type": "Question", "name": "Krijg ik ook een inschatting van leads en omzet?", "acceptedAnswer": {"@type": "Answer", "text": "Nog niet. De groeianalyse laat zien hoe zichtbaar je bent en waar de kansen liggen. Wat dat oplevert in leads en omzet, rekenen we uit in de stap Omzetmapping en strategie, met je eigen data. Lees hoe onze werkwijze in elkaar zit."}}]}</script>
 </head>
@@ -31,7 +37,12 @@
     <nav class="site-nav" aria-label="Hoofdnavigatie">
       <a href="/" class="nav-logo"><img src="/assets/img/monicle-logo.png" alt="Monicle" width="145" height="30"></a>
       <div id="hoofdmenu" class="nav-links">
-        <a href="/#diensten" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Diensten</a>
+        <div class="nav-dd">
+          <a href="/#diensten" class="nav-dd-top" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500" aria-haspopup="true">Diensten<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="nav-dd-menu">
+            <a href="/diensten/ai-content-strategie/">AI content strategie</a><a href="/diensten/seo-strategie-en-implementatie/">SEO strategie en implementatie</a><a href="/diensten/geo-ai-vindbaarheid/">GEO / AI-vindbaarheid</a><a href="/#diensten">Social SEO buiten Google</a><a href="/#diensten">PR en autoriteit</a><a href="/#diensten">AI content engineering</a>
+          </div>
+        </div>
         <a href="/werkwijze/" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Werkwijze</a>
         <a href="/#over" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Over Monicle</a>
         <a href="/contact/" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Contact</a>
@@ -62,24 +73,24 @@
       <p style="margin:-14px 0 0;font-size:16px;line-height:1.6;color:#4A4458">We kijken van buitenaf: zoals Google, AI en je klanten je zien.</p>
       <div style="display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;gap:16px;align-items:flex-start">
-          <span style="width:42px;height:42px;border-radius:12px;background:#FFD966;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6" stroke="#1A1033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M15.5 15.5L20 20" stroke="#1A1033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          <div style="min-width:0">
-            <h3 style="margin:0;font-size:17px;font-weight:600">Zichtbaarheid in Google</h3>
-            <p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:#4A4458">Waar sta je op de zoekwoorden waarmee klanten een aanbieder zoeken, en waar ontbreek je?</p>
-          </div>
-        </div>
-        <div style="display:flex;gap:16px;align-items:flex-start">
           <span style="width:42px;height:42px;border-radius:12px;background:#FFD966;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4l1.8 4.6L18.5 10l-4.7 1.4L12 16l-1.8-4.6L5.5 10l4.7-1.4Z" stroke="#1A1033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 16l0.8 2 2 0.8-2 0.8L18 21.6l-0.8-2-2-0.8 2-0.8Z" stroke="#1A1033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
           <div style="min-width:0">
-            <h3 style="margin:0;font-size:17px;font-weight:600">Zichtbaarheid in AI</h3>
-            <p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:#4A4458">Word je genoemd in ChatGPT, Gemini en Claude bij de vragen die jouw klanten stellen?</p>
+            <h3 style="margin:0;font-size:17px;font-weight:600">Waar je staat in AI en Google</h3>
+            <p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:#4A4458">Word je genoemd in ChatGPT, Gemini en Claude, en hoe zichtbaar ben je in Google? Vergeleken met je concurrenten.</p>
           </div>
         </div>
         <div style="display:flex;gap:16px;align-items:flex-start">
           <span style="width:42px;height:42px;border-radius:12px;background:#FFD966;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20V5M6 5h11l-2 3.5 2 3.5H6" stroke="#1A1033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
           <div style="min-width:0">
-            <h3 style="margin:0;font-size:17px;font-weight:600">De grootste knelpunten</h3>
-            <p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:#4A4458">Wat houdt je vindbaarheid nu het meest tegen?</p>
+            <h3 style="margin:0;font-size:17px;font-weight:600">Waar je site achterloopt</h3>
+            <p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:#4A4458">Techniek, content en autoriteit: waar volgt je site de belangrijkste SEO-principes nog niet?</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <span style="width:42px;height:42px;border-radius:12px;background:#FFD966;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M14 8h6v6" stroke="#1A1033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <div style="min-width:0">
+            <h3 style="margin:0;font-size:17px;font-weight:600">De grootste kansen</h3>
+            <p style="margin:4px 0 0;font-size:15px;line-height:1.55;color:#4A4458">Waar valt in jouw markt het meest te winnen?</p>
           </div>
         </div>
       </div>
@@ -132,7 +143,120 @@
     </form>
   </section>
 
-  <section style="max-width:1160px;margin:0 auto;padding:0 24px 88px">
+  <section style="background:#F2EBFB">
+    <div style="max-width:1160px;margin:0 auto;padding:80px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+        <h2 style="margin:0;font-weight:700;font-size:32px;line-height:1.15;letter-spacing:-0.015em;color:#9900FF">Zo ziet je groeianalyse eruit<span style="color:#FFD966">.</span></h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4458">Je ziet waar je staat en waar het knelt, vergeleken met je concurrenten.</p>
+        <p style="margin:0;font-size:14px;line-height:1.55;color:#6B6478">Dit is een voorbeeld. Jouw rapport gaat over jouw markt en jouw zoekvragen.</p>
+        <a href="#groeianalyse-form" style="margin-top:6px;background:#9900FF;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:600;padding:15px 28px;border-radius:999px;display:inline-block">Vraag de gratis groeianalyse aan</a>
+      </div>
+      <div style="flex:2 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E9E4F2;border-radius:18px;box-shadow:0 22px 50px rgba(26,16,51,0.12);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:6px;padding:12px 18px;border-bottom:1px solid #EFEAF6">
+          <span style="width:10px;height:10px;border-radius:999px;background:#E9E4F2"></span>
+          <span style="width:10px;height:10px;border-radius:999px;background:#E9E4F2"></span>
+          <span style="width:10px;height:10px;border-radius:999px;background:#E9E4F2"></span>
+          <span style="margin-left:auto;font-size:12px;font-weight:600;color:#56008F;background:#F2EBFB;border-radius:999px;padding:4px 12px">Voorbeeld, ter illustratie</span>
+        </div>
+        <div style="padding:26px 28px 28px">
+          <p style="margin:0;font-size:19px;font-weight:700;letter-spacing:-0.01em">Groeianalyse voor jouwbedrijf.nl</p>
+          <p style="margin:2px 0 22px;font-size:13px;color:#6B6478">Gemeten met Monicle Lens</p>
+
+          <h3 style="margin:0 0 14px;font-size:16px;font-weight:600">Waar je staat</h3>
+          <div class="ga-staat" style="display:grid;grid-template-columns:170px 1fr 52px 104px;column-gap:16px;row-gap:16px;align-items:center;font-size:14px">
+            <span class="ga-leeg"></span>
+            <span></span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#56008F"><span style="width:10px;height:10px;border-radius:999px;background:#9900FF"></span>Jij</span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6B6478"><span style="width:10px;height:10px;border-radius:999px;background:#8A8498"></span>Concurrenten</span>
+
+            <span class="ga-label" style="font-weight:500">ChatGPT</span>
+            <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:12%;width:26%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:38%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:12%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+            <span style="font-weight:600;color:#56008F">12%</span>
+            <span style="color:#6B6478">38%</span>
+
+            <span class="ga-label" style="font-weight:500">Gemini</span>
+            <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:8%;width:22%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:30%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:8%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+            <span style="font-weight:600;color:#56008F">8%</span>
+            <span style="color:#6B6478">30%</span>
+
+            <span class="ga-label" style="font-weight:500">Claude</span>
+            <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:27%;width:14%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:27%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:41%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+            <span style="font-weight:600;color:#56008F">41%</span>
+            <span style="color:#6B6478">27%</span>
+
+            <span class="ga-label" style="font-weight:500">Google AI Overviews</span>
+            <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:15%;width:29%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:44%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:15%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+            <span style="font-weight:600;color:#56008F">15%</span>
+            <span style="color:#6B6478">44%</span>
+
+            <span class="ga-label" style="font-weight:500">Google</span>
+            <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:46%;width:8%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:54%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:46%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+            <span style="font-weight:600;color:#56008F">46%</span>
+            <span style="color:#6B6478">54%</span>
+          </div>
+          <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#6B6478">Aandeel van de onderzochte vragen en zoekwoorden waarbij het merk zichtbaar is.</p>
+
+          <div style="height:1px;background:#EFEAF6;margin:24px 0"></div>
+
+          <h3 style="margin:0 0 6px;font-size:16px;font-weight:600">Waar het knelt</h3>
+          <div style="display:flex;flex-direction:column">
+            <div class="ga-rij" style="display:grid;grid-template-columns:150px 200px 1fr;column-gap:20px;align-items:start;padding:16px 0;border-bottom:1px solid #EFEAF6">
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+                <span style="font-size:15px;font-weight:600">Techniek</span>
+                <span style="font-size:12px;font-weight:600;color:#1A1033;background:#FFD966;border-radius:999px;padding:4px 10px">Loopt achter</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;padding-top:6px">
+                <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:58%;width:16%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:74%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:58%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+                <p style="margin:0;font-size:13px;color:#6B6478"><span style="font-weight:600;color:#56008F">Jij 5,8</span> <span style="margin-left:8px">Concurrenten 7,4</span></p>
+              </div>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#4A4458">
+                <li>Google krijgt tegenstrijdige signalen over welke pagina telt.</li>
+                <li>Belangrijke pagina's laden traag op mobiel.</li>
+              </ul>
+            </div>
+            <div class="ga-rij" style="display:grid;grid-template-columns:150px 200px 1fr;column-gap:20px;align-items:start;padding:16px 0;border-bottom:1px solid #EFEAF6">
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+                <span style="font-size:15px;font-weight:600">Content</span>
+                <span style="font-size:12px;font-weight:600;color:#1E6B37;background:#E3F4E8;border-radius:999px;padding:4px 10px">Loopt voor</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;padding-top:6px">
+                <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:66%;width:7%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:66%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:73%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+                <p style="margin:0;font-size:13px;color:#6B6478"><span style="font-weight:600;color:#56008F">Jij 7,3</span> <span style="margin-left:8px">Concurrenten 6,6</span></p>
+              </div>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#4A4458">
+                <li>Sterke kennisartikelen, maar paginatitels sluiten niet aan op wat klanten zoeken.</li>
+              </ul>
+            </div>
+            <div class="ga-rij" style="display:grid;grid-template-columns:150px 200px 1fr;column-gap:20px;align-items:start;padding:16px 0">
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+                <span style="font-size:15px;font-weight:600">Autoriteit</span>
+                <span style="font-size:12px;font-weight:600;color:#1A1033;background:#FFD966;border-radius:999px;padding:4px 10px">Loopt achter</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;padding-top:6px">
+                <div aria-hidden="true" style="position:relative;height:8px;background:#EFEAF6;border-radius:999px"><span class="ga-gap" style="position:absolute;top:0;height:8px;left:42%;width:26%;background:#E1C3FF;border-radius:999px"></span><span class="ga-dot" style="position:absolute;top:-5px;left:68%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#8A8498;border:3px solid #FFFFFF;box-sizing:border-box"></span><span class="ga-dot" style="position:absolute;top:-5px;left:42%;width:18px;height:18px;margin-left:-9px;border-radius:999px;background:#9900FF;border:3px solid #FFFFFF;box-sizing:border-box"></span></div>
+                <p style="margin:0;font-size:13px;color:#6B6478"><span style="font-weight:600;color:#56008F">Jij 4,2</span> <span style="margin-left:8px">Concurrenten 6,8</span></p>
+              </div>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#4A4458">
+                <li>Concurrenten worden vaker genoemd op de sites die AI als bron gebruikt.</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin:2px 0 0;font-size:13px;line-height:1.5;color:#6B6478">Score van 0 tot 10, op basis van onze SEO-principes met inzichten en uitleg.</p>
+
+          <div style="margin-top:20px;background:#FAF8F5;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+            <p style="margin:0;font-size:14px;font-weight:600">De grootste kansen</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;line-height:1.4">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:22px;border-radius:999px;background:#FFD966;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">1</span>Vergelijkende zoekvragen</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:22px;border-radius:999px;background:#FFD966;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">2</span>Genoemd worden in ChatGPT</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:22px;border-radius:999px;background:#FFD966;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">3</span>De technische basis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1160px;margin:0 auto;padding:88px 24px 88px">
     <h2 style="margin:0 0 28px;font-weight:700;font-size:28px;letter-spacing:-0.015em;color:#9900FF">Zo gaat het verder<span style="color:#FFD966">.</span></h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px">
       <div style="background:#FFFFFF;border:1px solid #E9E4F2;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
@@ -148,12 +272,12 @@
       <div style="background:#FFFFFF;border:1px solid #E9E4F2;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
         <span style="width:42px;height:42px;border-radius:999px;background:#FFD966;color:#1A1033;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px">3</span>
         <h3 style="margin:0;font-size:17px;font-weight:600">We voeren de analyse uit</h3>
-        <p style="margin:0;font-size:14px;line-height:1.6;color:#4A4458">Met Monicle Lens en het oordeel van de specialist: je zichtbaarheid in Google en AI, en de grootste knelpunten.</p>
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#4A4458">Met Monicle Lens en het oordeel van de specialist: je zichtbaarheid in AI en Google, waar je site achterloopt en hoe je concurrenten ervoor staan.</p>
       </div>
       <div style="background:#FFFFFF;border:1px solid #E9E4F2;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
         <span style="width:42px;height:42px;border-radius:999px;background:#FFD966;color:#1A1033;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px">4</span>
         <h3 style="margin:0;font-size:17px;font-weight:600">Rapport met toelichting</h3>
-        <p style="margin:0;font-size:14px;line-height:1.6;color:#4A4458">Je ziet waar de pijnpunten en kansen zitten. Daarna bespreken we mogelijke vervolgstappen.</p>
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#4A4458">Je ziet waar de pijnpunten en kansen liggen om je merk beter vindbaar te maken.</p>
       </div>
     </div>
   </section>
@@ -188,9 +312,9 @@
       </div>
       <nav style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:10px" aria-label="Diensten">
         <h3 style="margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#FFFFFF">Diensten</h3>
-        <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">AI content strategie</a>
-        <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">SEO strategie en implementatie</a>
-        <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">GEO / AI-vindbaarheid</a>
+        <a href="/diensten/ai-content-strategie/" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">AI content strategie</a>
+        <a href="/diensten/seo-strategie-en-implementatie/" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">SEO strategie en implementatie</a>
+        <a href="/diensten/geo-ai-vindbaarheid/" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">GEO / AI-vindbaarheid</a>
         <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">Social SEO buiten Google</a>
         <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">PR en autoriteit</a>
         <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">AI content engineering</a>
@@ -219,6 +343,6 @@
   </footer>
 
 </div>
-<script src="/assets/js/site.js?v=9fb9305f" defer></script>
+<script src="/assets/js/site.js?v=da2be69e" defer></script>
 </body>
 </html>
