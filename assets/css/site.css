@@ -38,6 +38,10 @@ form.sent .form-fields{display:none}
 .a-bar-x{transform:scaleX(0);transform-origin:left center}
 .a-bar-y{transform:scaleY(0);transform-origin:center bottom}
 .a-bar-go{transform:none;transition:transform .9s ease-out}
+/* ontwerp-animaties (.an, --an uit het ontwerp): alleen als site.js het blok klaarzet; per blok één keer */
+.an-wacht .an{animation:var(--an);animation-play-state:paused}
+.an-go .an{animation:var(--an)}
+@media (prefers-reduced-motion:reduce){.an-wacht .an,.an-go .an{animation:none}}
 /* dropdown Diensten */
 .nav-dd{position:relative;display:flex;align-items:center}
 .nav-dd-top{display:inline-flex;align-items:center;gap:5px}
