@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=b754c6f6">
-<link rel="stylesheet" href="/assets/css/site.css?v=e605f6d1">
+<link rel="stylesheet" href="/assets/css/site.css?v=d83a33dc">
 <script>document.documentElement.classList.add('js')</script>
 <style>@media (max-width:700px){.deco-dot{display:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://monicle.ai/#organization", "name": "Monicle", "url": "https://monicle.ai/", "logo": "https://monicle.ai/assets/img/monicle-logo.png", "email": "contact@monicle.ai", "description": "Monicle helpt B2B-bedrijven en dienstverleners aan meer leads en omzet uit Google en AI.", "address": {"@type": "PostalAddress", "addressLocality": "Huizen", "addressCountry": "NL"}, "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "96909137"}, "areaServed": "NL", "knowsLanguage": "nl", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contact@monicle.ai", "url": "https://monicle.ai/contact/", "availableLanguage": ["nl", "en"], "areaServed": "NL"}}</script>
@@ -30,7 +30,12 @@
     <nav class="site-nav" aria-label="Hoofdnavigatie">
       <a href="/" class="nav-logo"><img src="/assets/img/monicle-logo.png" alt="Monicle" width="145" height="30"></a>
       <div id="hoofdmenu" class="nav-links">
-        <a href="/#diensten" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Diensten</a>
+        <div class="nav-dd">
+          <a href="/#diensten" class="nav-dd-top" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500" aria-haspopup="true">Diensten<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="nav-dd-menu">
+            <a href="/diensten/ai-content-strategie/">AI content strategie</a><a href="/diensten/seo-strategie-en-implementatie/">SEO strategie en implementatie</a><a href="/diensten/geo-ai-vindbaarheid/">GEO / AI-vindbaarheid</a><a href="/#diensten">Social SEO buiten Google</a><a href="/#diensten">PR en autoriteit</a><a href="/#diensten">AI content engineering</a>
+          </div>
+        </div>
         <a href="/werkwijze/" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Werkwijze</a>
         <a href="/#over" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Over Monicle</a>
         <a href="/contact/" style="color:#1A1033;text-decoration:none;font-size:15px;font-weight:500">Contact</a>
@@ -135,9 +140,9 @@
       </div>
       <nav style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:10px" aria-label="Diensten">
         <h3 style="margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#FFFFFF">Diensten</h3>
-        <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">AI content strategie</a>
-        <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">SEO strategie en implementatie</a>
-        <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">GEO / AI-vindbaarheid</a>
+        <a href="/diensten/ai-content-strategie/" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">AI content strategie</a>
+        <a href="/diensten/seo-strategie-en-implementatie/" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">SEO strategie en implementatie</a>
+        <a href="/diensten/geo-ai-vindbaarheid/" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">GEO / AI-vindbaarheid</a>
         <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">Social SEO buiten Google</a>
         <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">PR en autoriteit</a>
         <a href="/#diensten" style="color:rgba(255,255,255,0.82);text-decoration:none;font-size:14px">AI content engineering</a>
@@ -166,6 +171,6 @@
   </footer>
 
 </div>
-<script src="/assets/js/site.js?v=9fb9305f" defer></script>
+<script src="/assets/js/site.js?v=da2be69e" defer></script>
 </body>
 </html>

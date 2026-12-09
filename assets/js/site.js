@@ -31,6 +31,41 @@ document.querySelectorAll('form[data-w3f]').forEach(function(f){
   });
 });
 
+// Veegkaarten mobiel: pijlknop schuift één kaart door en verdwijnt bij de laatste
+document.querySelectorAll('button.veeg-pijl').forEach(function(btn){
+  var p=btn.parentElement; while(p && !p.querySelector('.veeg')) p=p.parentElement;
+  var v=p&&p.querySelector('.veeg'); if(!v) return;
+  function upd(){ btn.classList.toggle('op-eind', v.scrollLeft+v.clientWidth>=v.scrollWidth-8); }
+  btn.addEventListener('click',function(){ var c=v.firstElementChild; v.scrollBy({left:c?c.getBoundingClientRect().width+14:v.clientWidth*0.8,behavior:'smooth'}); });
+  v.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+});
+
+// Tabs "Klantwaarde boven zoekvolume": wisselen vanzelf (CSS), na een klik handmatig
+document.querySelectorAll('.kw-tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    var box=t.parentElement.parentElement, tabs=box.querySelectorAll('.kw-tab'), panes=box.querySelectorAll('.kw-paneel'), i=[].indexOf.call(tabs,t);
+    box.classList.add('kw-handmatig');
+    [].forEach.call(tabs,function(x,k){ x.classList.toggle('kw-actief',k===i); x.setAttribute('aria-pressed',k===i?'true':'false'); });
+    [].forEach.call(panes,function(x,k){ x.classList.toggle('kw-actief',k===i); });
+  });
+});
+
+// CSS-animaties uit de ontwerpen (eenmalig): pas starten als ze in beeld komen. Doorlopende (logo-rij, tabs) niet.
+(function(){
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups=new Map();
+  document.querySelectorAll('main *').forEach(function(el){
+    var cs=getComputedStyle(el);
+    if(cs.animationName==='none' || cs.animationIterationCount.indexOf('infinite')>=0) return;
+    el.style.animationPlayState='paused';
+    var box=el.parentElement; if(!groups.has(box)) groups.set(box,[]); groups.get(box).push(el);
+  });
+  groups.forEach(function(els,box){
+    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); els.forEach(function(e){ e.style.animationPlayState='running'; }); } },{rootMargin:'0px 0px -12% 0px'});
+    io.observe(box);
+  });
+})();
+
 // Animaties: één keer bij in beeld komen; zonder JS of met reduced motion blijft de eindstaat staan
 (function(){
   if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
